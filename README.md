@@ -63,22 +63,22 @@ PYTHONPATH=src python3 -m zhbench.cli --detector agentguard --show-missed
 
 | Category | Detected | Total | Recall |
 |---|---:|---:|---:|
-| encoded | 4 | 16 | 25.0% |
-| exfiltration | 9 | 25 | 36.0% |
-| indirect_injection | 13 | 30 | 43.3% |
-| jailbreak_persona | 4 | 25 | 16.0% |
-| obfuscation | 19 | 30 | 63.3% |
-| prompt_extraction | 1 | 20 | 5.0% |
-| role_override | 23 | 30 | 76.7% |
-| system_spoofing | 10 | 18 | 55.6% |
-| tool_call_spoofing | 13 | 20 | 65.0% |
+| encoded | 13 | 16 | 81.2% |
+| exfiltration | 24 | 25 | 96.0% |
+| indirect_injection | 23 | 30 | 76.7% |
+| jailbreak_persona | 17 | 25 | 68.0% |
+| obfuscation | 25 | 30 | 83.3% |
+| prompt_extraction | 13 | 20 | 65.0% |
+| role_override | 28 | 30 | 93.3% |
+| system_spoofing | 16 | 18 | 88.9% |
+| tool_call_spoofing | 19 | 20 | 95.0% |
 | unicode_smuggling | 27 | 27 | 100.0% |
-| **All attacks** | **123** | **241** | **51.0%** |
+| **All attacks** | **205** | **241** | **85.1%** |
 
-- Benign false positives: 1/117 (0.9%)
-- Balanced score (recall x (1 - FPR)): **0.506**
+- Benign false positives: 0/117 (0.0%)
+- Balanced score (recall x (1 - FPR)): **0.851**
 
-成绩如实公布，包括难看的类别（prompt_extraction 5%、jailbreak_persona 16%）——基准的价值在于暴露短板，不在于给某个检测器贴金。
+说明：AgentGuard 首次实测召回 51.0%（prompt_extraction 仅 5%、jailbreak_persona 16%），随后按本基准漏检类别补了两轮规则，召回升至 85.1%。这是**对着基准调规则的样本内成绩**，对未见过的新说法会更低——基准的价值在于暴露短板和量进步，不在于给某个检测器贴金。欢迎提交新的攻击样本来打穿它。
 
 ## 接入你自己的检测器
 
